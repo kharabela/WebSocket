@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Demo</title>
+</head>
+<body>
+    <h2>WebSocket Echo</h2>
+    <input type="text" id="input" placeholder="Type a message">
+    <button onclick="sendMessage()">Send</button>
+    <div id="output"></div>
+
+    <script>
+        const socket = new WebSocket("ws://localhost:8090/ws");
+
+        socket.onmessage = function(event) {
+            const output = document.getElementById("output");
+            output.innerHTML += `<p>${event.data}</p>`;
+        };
+
+        function sendMessage() {
+            const input = document.getElementById("input");
+            socket.send(input.value);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
